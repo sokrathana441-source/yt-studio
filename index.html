@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318"><meta name="description" content="Video to MP3 converter for media you own or are authorized to use">
+<link rel="manifest" href="manifest.webmanifest">
+<title>YT Studio — Video & MP3 Converter</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0e12;--panel:#171a21;--panel2:#20242d;--line:#303541;--muted:#9aa3b2;--red:#ff343f;--green:#32d296}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#26202a 0,transparent 35%),var(--bg);color:#f6f7fb;font:15px/1.55 system-ui,-apple-system,"Noto Sans Khmer",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{background:var(--red);border-radius:13px;padding:9px 12px;font-size:20px}.pill{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 11px;font-size:12px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.15;margin:0 0 12px;letter-spacing:-1px}.sub{color:var(--muted);max-width:680px;margin:0 0 26px}.hero{background:linear-gradient(135deg,#1b1e27,#14161d);border:1px solid var(--line);border-radius:22px;padding:26px}
+.tabs{display:flex;gap:8px;margin:20px 0}.tab{border:1px solid var(--line);background:var(--panel);color:#ddd;padding:10px 16px;border-radius:12px;cursor:pointer}.tab.active{background:#3a2026;border-color:#77323a;color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}.label{display:block;font-weight:650;margin:0 0 9px}.inputrow{display:flex;gap:9px}.field,select{width:100%;background:#0e1117;color:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;min-width:0}.btn{background:var(--red);color:white;border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer;white-space:nowrap}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.hint,.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.drop{border:1px dashed #555e6e;border-radius:15px;padding:25px;text-align:center;background:#11141b}.drop strong{display:block;margin:7px}.progress{height:9px;background:#292e39;border-radius:99px;overflow:hidden;margin:13px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff3441,#ff8b50);transition:width .2s}.status{font-size:13px;color:var(--muted);min-height:22px}.preview{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#08090c;margin-top:14px}.hide{display:none!important}.notice{border-left:3px solid #d99c45;background:#282218;color:#e9d6b2;padding:12px 14px;border-radius:8px;font-size:13px;margin-top:18px}.result{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#10231d;border:1px solid #24523f;padding:14px;border-radius:13px;margin-top:14px}.result a{color:#7ce6b6;font-weight:700}.foot{text-align:center;color:#737d8e;font-size:12px;margin-top:28px}
+@media(max-width:650px){.wrap{padding:16px 12px 40px}.hero{padding:19px}.inputrow{flex-direction:column}.grid{grid-template-columns:1fr}.btn{width:100%}.top{margin-bottom:22px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><span class="logo">▶</span><span>YT STUDIO <span style="color:var(--red)">CONVERTER</span></span></div><span class="pill">FULL · DARK UI</span></header>
+<section class="hero"><h1>Video to MP3<br><span style="color:var(--red)">Converter Studio</span></h1><p class="sub">បម្លែងវីដេអូដែលអ្នកមានសិទ្ធិប្រើប្រាស់ទៅជា MP3 យ៉ាងងាយស្រួល។ អាចប្រើលើ Android និង Computer តាម Browser។</p>
+<div class="tabs"><button class="tab active" id="localTab">📁 Convert File</button><button class="tab" id="ytTab">▶ YouTube Link</button></div>
+<section id="localPanel">
+<label class="label" for="mediaFile">ជ្រើសរើស Video ឬ Audio File</label>
+<div class="drop"><div style="font-size:30px">🎬</div><strong>ជ្រើសរើសឯកសារពីឧបករណ៍</strong><span class="hint">MP4, MOV, WEBM, MKV, MP3, WAV, M4A (អាស្រ័យលើ Browser)</span><input class="field" style="margin-top:14px" id="mediaFile" type="file" accept="video/*,audio/*"></div>
+<div class="grid" style="margin-top:15px"><div><label class="label" for="bitrate">គុណភាព MP3</label><select id="bitrate"><option value="128">128 kbps — Standard</option><option value="192" selected>192 kbps — High</option><option value="256">256 kbps — Very High</option><option value="320">320 kbps — Best</option></select></div><div><label class="label" for="filename">ឈ្មោះឯកសារលទ្ធផល</label><input class="field" id="filename" value="my-audio" maxlength="80"></div></div>
+<button class="btn" style="width:100%;margin-top:17px" id="convertBtn" disabled>♫ បម្លែងទៅជា MP3</button>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="status" id="status">សូមជ្រើសរើសឯកសារជាមុន។</div><div id="result"></div>
+</section>
+<section id="ytPanel" class="hide"><label class="label" for="ytUrl">បញ្ចូល YouTube URL</label><div class="inputrow"><input class="field" id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."><button class="btn" id="previewBtn">Preview</button></div><div id="ytPreview"></div><p class="hint">ផ្នែកនេះបង្ហាញ YouTube player ដើម្បីមើលវីដេអូតាមវិធីផ្លូវការ។ វាមិនទាញយក ឬបំបែកស្ទ្រីម YouTube ទេ។ ប្រសិនបើអ្នកមានឯកសារវីដេអូដែលបានទាញយកដោយស្របច្បាប់ សូមប្រើផ្ទាំង Convert File ដើម្បីបម្លែងជា MP3។</p></section>
+<div class="notice">សិទ្ធិប្រើប្រាស់៖ ប្រើកម្មវិធីនេះសម្រាប់ឯកសារដែលអ្នកបង្កើត ឬមានការអនុញ្ញាតឱ្យទាញយក/បម្លែងប៉ុណ្ណោះ។ ការទាញយកមាតិកាពី YouTube អាចត្រូវបានកំណត់ដោយលក្ខខណ្ឌសេវាកម្ម និងសិទ្ធិអ្នកនិពន្ធ។</div>
+</section>
+<section class="card"><h3 style="margin:0 0 8px">មុខងារក្នុង Version 1</h3><div class="grid"><div>✓ Local Video → MP3</div><div>✓ ជ្រើសរើស Bitrate</div><div>✓ YouTube Preview</div><div>✓ Android / Desktop Responsive</div><div>✓ Download MP3 Result</div><div>✓ Dark Interface</div></div><p class="hint" style="margin-bottom:0">ការបម្លែងដំណើរការនៅក្នុង Browser របស់អ្នក។ ឯកសារមិនត្រូវបាន Upload ទៅ Server ទេ។</p></section>
+<footer class="foot">YT Studio Converter · Browser-based processing · Respect creators' rights</footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const localTab=$('localTab'),ytTab=$('ytTab'),localPanel=$('localPanel'),ytPanel=$('ytPanel');
+function tab(which){let y=which==='yt';localPanel.classList.toggle('hide',y);ytPanel.classList.toggle('hide',!y);localTab.classList.toggle('active',!y);ytTab.classList.toggle('active',y)}
+localTab.onclick=()=>tab('local');ytTab.onclick=()=>tab('yt');
+$('previewBtn').onclick=()=>{let u=$('ytUrl').value.trim(),id='';try{let x=new URL(u);if(x.hostname==='youtu.be')id=x.pathname.slice(1);else if(x.hostname.endsWith('youtube.com'))id=x.searchParams.get('v')||x.pathname.split('/').filter(Boolean).pop()}catch{}if(!/^[\w-]{11}$/.test(id||'')){alert('សូមបញ្ចូល YouTube URL ត្រឹមត្រូវ។');return}$('ytPreview').innerHTML='';let f=document.createElement('iframe');f.className='preview';f.src='https://www.youtube-nocookie.com/embed/'+id;f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;$('ytPreview').append(f)};
+let selected=null;$('mediaFile').onchange=e=>{selected=e.target.files[0]||null;$('convertBtn').disabled=!selected;$('status').textContent=selected?`បានជ្រើស៖ ${selected.name} · ${(selected.size/1048576).toFixed(1)} MB`:'សូមជ្រើសរើសឯកសារជាមុន។';$('result').innerHTML='';$('bar').style.width='0%'};
+$('convertBtn').onclick=async()=>{
+ if(!selected)return;const btn=$('convertBtn');btn.disabled=true;$('result').innerHTML='';$('bar').style.width='2%';$('status').textContent='កំពុងរៀបចំ FFmpeg...';
+ try{
+  const {FFmpeg}=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+  const {toBlobURL}=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js');
+  const ff=new FFmpeg();ff.on('progress',({progress})=>{$('bar').style.width=Math.max(2,Math.min(99,Math.round(progress*100)))+'%';$('status').textContent='កំពុងបម្លែង... '+Math.round(progress*100)+'%'});ff.on('log',({message})=>{if(message.includes('Error'))$('status').textContent=message});
+  const core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+  await ff.load({coreURL:await toBlobURL(core+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(core+'/ffmpeg-core.wasm','application/wasm')});
+  $('status').textContent='កំពុងអានឯកសារ...';const ext=(selected.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';const input='input.'+ext;await ff.writeFile(input,new Uint8Array(await selected.arrayBuffer()));
+  const br=$('bitrate').value;await ff.exec(['-i',input,'-vn','-codec:a','libmp3lame','-b:a',br+'k','-y','output.mp3']);
+  const data=await ff.readFile('output.mp3');const blob=new Blob([data.buffer],{type:'audio/mpeg'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(($('filename').value.trim()||'my-audio').replace(/[\\/:*?"<>|]/g,'_'))+'.mp3';$('bar').style.width='100%';$('status').textContent='បម្លែងបានជោគជ័យ!';$('result').innerHTML='<div class="result"><span>✓ MP3 រួចរាល់ · '+(blob.size/1048576).toFixed(2)+' MB</span><a id="downloadLink" href="#">Download MP3 ↓</a></div>';$('downloadLink').onclick=e=>{e.preventDefault();a.click()};await ff.terminate();
+ }catch(err){console.error(err);$('status').textContent='បម្លែងមិនបាន។ សូមពិនិត្យ Internet, file format និងសាកល្បង Browser ផ្សេង។';alert('Conversion failed: '+(err?.message||err))}finally{btn.disabled=false}
+};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
